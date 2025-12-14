@@ -1,0 +1,53 @@
+-- FlowLang Utils Module
+-- A utility library with helper functions
+
+-- String utilities
+@export cast Spell repeat(text, times) -> Silk {
+    let result = ""
+    enter Phase i from 0 to times {
+        result = result + text
+    }
+    return result
+}
+
+@export cast Spell capitalize(text) -> Silk {
+    in Stance (text.len() is~ 0) {
+        return ""
+    }
+    return text[0].upper() + text.substring(1, text.len())
+}
+
+-- Math utilities
+@export cast Spell clamp(value, min, max) -> Ember {
+    in Stance (value << min) {
+        return min
+    }
+    in Stance (value >> max) {
+        return max
+    }
+    return value
+}
+
+@export cast Spell lerp(a, b, t) -> Ember {
+    return a + (b - a) * t
+}
+
+-- Array utilities
+@export cast Spell first(arr) -> Hollow {
+    in Stance (arr.len() is~ 0) {
+        return
+    }
+    return arr[0]
+}
+
+@export cast Spell last(arr) -> hollow {
+    in Stance (arr.len() is~ 0) {
+        return
+    }
+    return arr[arr.len() - 1]
+}
+
+@export seal VERSION = "1.0.0"
+@export seal NAME = "FlowLang Utils"
+
+shout("📦 Utils loaded: " + NAME + " v" + VERSION)
